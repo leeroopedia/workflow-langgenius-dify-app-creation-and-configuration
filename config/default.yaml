@@ -1,0 +1,73 @@
+# Dify App Creation and Configuration - Default Settings
+# Copy to config/local.yaml and modify for your environment.
+
+# Dify instance connection
+dify:
+  base_url: "http://localhost/console/api"
+  api_key: ""  # Set via DIFY_API_KEY env var or here
+
+# Step 1: Application defaults
+app:
+  name: "My Dify App"
+  mode: "chat"  # chat | completion | agent-chat | advanced-chat | workflow
+  description: ""
+  icon_type: "emoji"
+  icon: "🤖"
+  icon_background: "#FFEAD5"
+
+# Step 2: Model configuration
+model:
+  provider: "openai"
+  model_id: "gpt-4o-mini"
+  mode: "chat"  # chat | completion
+  completion_params:
+    max_tokens: 512
+    temperature: 0.7
+    top_p: 1.0
+    presence_penalty: 0.0
+    frequency_penalty: 0.0
+
+# Step 3: Prompt template
+prompt:
+  mode: "simple"  # simple | advanced
+  template: "You are a helpful assistant. Answer the user's question based on the provided context.\n\n{{context}}\n\nQuestion: {{query}}"
+  variables:
+    - key: "query"
+      name: "User Question"
+      type: "string"
+      required: true
+      max_length: 2000
+  opening_statement: "Hello! How can I help you today?"
+  suggested_questions:
+    - "What can you help me with?"
+    - "Tell me about your capabilities"
+
+# Step 4: Knowledge base connection
+knowledge:
+  dataset_ids: []  # List of dataset IDs to connect
+  retrieval:
+    search_method: "hybrid_search"  # semantic_search | full_text_search | hybrid_search | keyword_search
+    top_k: 4
+    score_threshold_enabled: true
+    score_threshold: 0.5
+    reranking_enable: false
+    reranking_model:
+      reranking_provider_name: ""
+      reranking_model_name: ""
+
+# Step 5: Debug / testing
+debug:
+  test_query: "Hello, what can you do?"
+  test_inputs: {}
+  stream: true
+
+# Step 6: Publishing
+publish:
+  enable_site: true
+  enable_api: true
+  site_config:
+    title: ""
+    description: ""
+    copyright: ""
+    privacy_policy: ""
+    custom_disclaimer: ""
